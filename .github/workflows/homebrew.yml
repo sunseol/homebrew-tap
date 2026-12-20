@@ -26,4 +26,5 @@ jobs:
           frehm --version
           brew test sunseol/tap/frehm
           brew uninstall sunseol/tap/frehm
-          ! command -v frehm
+          hash -r
+          if command -v frehm; then exit 1; fi
