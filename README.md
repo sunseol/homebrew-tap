@@ -2,6 +2,18 @@
 
 Packaging for [Frehm](https://github.com/sunseol/frehm-cli), a local command-line video editor.
 
+## Install
+
+With Homebrew and the platform's C build tools available, run:
+
+```sh
+brew install sunseol/tap/frehm
+```
+
+On Apple Silicon macOS and 64-bit Linux (x86_64 or ARM64), this installs FFmpeg and pkgconf as needed. Rust is not required. To try the editor, run `frehm demo --fast --output-dir ./frehm_demo` and open `frehm_demo/demo_final.mp4`.
+
+Use `brew upgrade sunseol/tap/frehm` to update or `brew uninstall sunseol/tap/frehm` to remove. If a previous user-local Frehm is earlier in PATH, run `type -a frehm` and follow the [original installer's removal instructions](https://github.com/sunseol/frehm-cli/blob/main/docs/frehm_quickstart_en.md#install).
+
 The native core package contains a precompiled Rust object, the C media bridge source, a local link script, the source revision and license notices. The final executable is built locally against the FFmpeg installation on the user's computer. Each package is tested with a rendered H.264/AAC demo before release.
 
 ## Maintainers

@@ -1,0 +1,30 @@
+name: Homebrew install
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    name: Homebrew macOS
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use the checked-out tap for pull requests
+        if: github.event_name == 'pull_request'
+        run: brew tap sunseol/tap "$PWD"
+      - name: Install and exercise the CLI
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew install sunseol/tap/frehm
+          frehm --version
+          brew test sunseol/tap/frehm
+          brew uninstall sunseol/tap/frehm
+          hash -r
+          if command -v frehm; then exit 1; fi
