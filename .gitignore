@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+*.o
+*.tar.gz
+/dist/
+/work/
