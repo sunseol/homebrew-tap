@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-revision=76c2142a08c34572a50cabf01e62b71d030aa7d7
-source_sha=2005ee17f7e731b0fabd3bb5f8e4707efce40f78549b56ac1c23eaea55217041
+revision=0c4e76ba4ce661ce98e9088b75951cc3a35b7a01
+source_sha=ab16e0b46352e4592ddf71bd8b831bb0dee475acdaf1040c6aa5dcac7ed592b2
 export RUSTUP_TOOLCHAIN=1.92.0
 case "$(uname -s)-$(uname -m)" in
     Darwin-arm64) target=macos-arm64; export MACOSX_DEPLOYMENT_TARGET=12.0 ;;
@@ -55,6 +55,7 @@ tar -xzf "$archive" -C "$work/check"
     cd "$work/check/$name"
     sh link.sh ./frehm
     test "$(./frehm --version)" = "$("$CARGO_TARGET_DIR/release/frehm" --version)"
+    ./frehm --help | grep -F 'Interactive first edit: frehm' >/dev/null
     ./frehm backends | grep '"ok": true' >/dev/null
     ./frehm demo --fast --output-dir "$work/demo" >/dev/null
     ./frehm validate "$work/demo/project.json" --check-assets
