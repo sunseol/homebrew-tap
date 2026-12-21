@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
-revision=663ae1b2ee3d59cc64de0b658e5c524691d3e887
-source_sha=bd15c831d7321a916e2f13bb38b700dd942067c7131e04d2b34858d25363080c
+revision=76c2142a08c34572a50cabf01e62b71d030aa7d7
+source_sha=2005ee17f7e731b0fabd3bb5f8e4707efce40f78549b56ac1c23eaea55217041
 export RUSTUP_TOOLCHAIN=1.92.0
 case "$(uname -s)-$(uname -m)" in
     Darwin-arm64) target=macos-arm64; export MACOSX_DEPLOYMENT_TARGET=12.0 ;;
@@ -61,6 +61,10 @@ tar -xzf "$archive" -C "$work/check"
     ffprobe -v error -show_entries stream=codec_name -of csv=p=0 "$work/demo/demo_final.mp4" > "$work/codecs"
     grep -Fx h264 "$work/codecs"
     grep -Fx aac "$work/codecs"
+    ./frehm start "$work/demo/demo_final.mp4" --start 1 --duration 2 --text "First cut" --output-dir "$work/edit"
+    ./frehm validate "$work/edit/project.json" --check-assets
+    test -s "$work/edit/preview.png"
+    test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$work/edit/final.mp4")" = 60
 )
 mv "$archive" "$root/dist/"
 shasum -a 256 "$root/dist/$name.tar.gz"
