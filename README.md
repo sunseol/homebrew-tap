@@ -10,7 +10,9 @@ Start with Homebrew and the platform's C build tools.
 brew install sunseol/tap/frehm
 ```
 
-On Apple Silicon macOS and 64-bit Linux (x86_64 or ARM64), this installs FFmpeg and pkgconf as needed. Rust is not required. To make your first edit, replace the quoted path with a local video.
+On Apple Silicon macOS and 64-bit Linux (x86_64 or ARM64), this installs FFmpeg and pkgconf as needed. Rust is not required. Type `frehm` in a terminal, drop in a local video and press Enter. Type a caption or leave it blank. The terminal prints the full path of your new MP4.
+
+You can also supply the file and caption in one command.
 
 ```sh
 frehm start "my video.mov" --text "Day one"
