@@ -3,11 +3,11 @@ class Frehm < Formula
   homepage "https://github.com/sunseol/frehm-cli"
   version "0.1.0-beta.1"
   license "LicenseRef-Frehm-Source-Available-1.0"
-  revision 1
+  revision 2
 
   on_macos do
-    url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-2/frehm-core-macos-arm64.tar.gz"
-    sha256 "3bc784babffc02cc1364a4cae687c2c5f3327f7fb820aaec761a481cd9b014e4"
+    url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-3/frehm-core-macos-arm64.tar.gz"
+    sha256 "9015719e1c20d56e0257e1562e23d8b367e35d2c90d6fc636e3536d9133209ca"
 
     depends_on arch: :arm64
     depends_on macos: :monterey
@@ -15,12 +15,12 @@ class Frehm < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-2/frehm-core-linux-x86_64.tar.gz"
-      sha256 "03b824fcc31aeb224651856668867e18f8ed19f7e581148bb415368c5b192758"
+      url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-3/frehm-core-linux-x86_64.tar.gz"
+      sha256 "f9f69c20e8ce17cb30e7e3a1afbb9c5c9e95babb2de225e9171d63dc449ce9af"
     end
     on_arm do
-      url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-2/frehm-core-linux-arm64.tar.gz"
-      sha256 "a1b81a10cee05f8e7d8ca70b5cd04067e379a1c9c3db0de5cf224bfe343643d1"
+      url "https://github.com/sunseol/homebrew-tap/releases/download/frehm-core-v0.1.0-beta.1-3/frehm-core-linux-arm64.tar.gz"
+      sha256 "d4b9b4fb02e7a7a7b3d95b1e1341a98bd930675e90fc7b675b33b59fef0adc7a"
     end
   end
 
@@ -35,14 +35,14 @@ class Frehm < Formula
 
   def caveats
     <<~EOS
-      Try your own video in a writable folder
-        frehm start "my video.mov" --text "Day one"
-      Open frehm-edit/final.mp4 to watch your first cut.
+      Run frehm in a terminal to choose a video and add a caption.
+      After editing, open the full MP4 path shown in the terminal.
     EOS
   end
 
   test do
     assert_equal "frehm #{version}", shell_output("#{bin}/frehm --version").strip
+    assert_match "Interactive first edit", shell_output("#{bin}/frehm --help")
     system bin/"frehm", "demo", "--fast", "--output-dir", testpath/"demo"
     system bin/"frehm", "validate", testpath/"demo/project.json", "--check-assets"
     assert_path_exists testpath/"demo/demo_final.mp4"
